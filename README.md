@@ -91,7 +91,7 @@ python manage.py runserver
 # approve path: .\scripts\demo_walkthrough.ps1 -Approve
 ```
 
-**Live demo (recommended for submission):** set `GITHUB_PERSONAL_ACCESS_TOKEN`, `DEMO_GITHUB_OWNER`, `DEMO_GITHUB_REPO`, `USE_FAKE_EXECUTOR=false`, then `python manage.py register_github_mcp --reset-defaults`. See [DEMO.md](DEMO.md).
+**Live demo:** set `GITHUB_PERSONAL_ACCESS_TOKEN` (Contents **and** Issues read/write on the demo repo), `DEMO_GITHUB_OWNER`, `DEMO_GITHUB_REPO`, `USE_FAKE_EXECUTOR=false`, then `python manage.py register_github_mcp --reset-defaults`. See [DEMO.md](DEMO.md).
 
 ## API (all under `/api/external-services/`)
 

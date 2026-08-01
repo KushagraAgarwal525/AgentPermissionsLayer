@@ -48,14 +48,17 @@ python manage.py runserver 127.0.0.1:8000
 ### Live GitHub mode (what you want for the video)
 
 1. Create a **throwaway** GitHub repo (e.g. `crator-demo`).
-2. Create a fine-grained or classic PAT with access to that repo (`repo` / Issues + Contents as needed).
-3. Put in `.env`:
+2. Create a PAT with access to **AgentPermissionsLayer**. Required permissions:
+   - **Fine-grained:** Repository access = this repo; **Contents: Read and write**; **Issues: Read and write**; **Metadata: Read**
+   - **Classic:** `repo` scope
+   - Read-only Contents is enough for ALLOW (`get_file_contents`) but APPROVAL writes will 403 without write scopes.
+3. Put in `.env` (never commit):
    - `GITHUB_PERSONAL_ACCESS_TOKEN=...`
-   - `DEMO_GITHUB_OWNER=your-username`
-   - `DEMO_GITHUB_REPO=crator-demo`
+   - `DEMO_GITHUB_OWNER=KushagraAgarwal525`
+   - `DEMO_GITHUB_REPO=AgentPermissionsLayer`
    - `USE_FAKE_EXECUTOR=false`
-   - `FIREWORKS_API_KEY=...` (Claude Agent CLI → DeepSeek V4 Flash)
-   - `LLM_PROVIDER=fireworks` and `LLM_MODEL=accounts/fireworks/models/deepseek-v4-flash`
+   - `FIREWORKS_API_KEY=...`
+   - `LLM_PROVIDER=fireworks` / `LLM_MODEL=accounts/fireworks/models/deepseek-v4-flash`
 4. Restart server, then:
    ```powershell
    python manage.py register_github_mcp --reset-defaults

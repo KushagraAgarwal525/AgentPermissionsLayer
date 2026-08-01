@@ -115,7 +115,24 @@ class GitHubMCPClient:
             raise
         except Exception as exc:
             logger.exception("Failed to call MCP tool %s", name)
-            raise MCPError(str(exc)) from exc
+            raise MCPError(_flatten_exc(exc)) from exc
+
+
+def _flatten_exc(exc: BaseException) -> str:
+    """Surface nested ExceptionGroup / McpError messages clearly."""
+    messages: list[str] = []
+
+    def walk(err: BaseException) -> None:
+        if isinstance(err, BaseExceptionGroup):
+            for sub in err.exceptions:
+                walk(sub)
+            return
+        text = str(err).strip()
+        if text and text not in messages:
+            messages.append(text)
+
+    walk(exc)
+    return messages[-1] if messages else repr(exc)
 
 
 def _content_to_text(content) -> str:
